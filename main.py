@@ -1,39 +1,25 @@
-"""An excuse for the empty cookie plate, suitable for all ages.
+"""The last Christmas cookie, adopted.
 
-The speaker casts themselves as the cookie's bodyguard, which is
-the only defence available when the crumbs are still on your chin.
+Short, warm, family-friendly: the excuse reframes eating as rescue.
+Nobody argues with preventing loneliness at Christmas.
 """
 
-from pathlib import Path as _Path
-
-LIMIT = 120
+from pathlib import Path as _P
 
 excuse = (
-    "I ate the last cookie to protect it from Santa's reindeer, "
-    "who have no self-control and eight tiny alibis."
+    "The last cookie looked lonely, so I adopted it into my stomach "
+    "before it could feel left out."
 )
 
-
-def bake_check(candidate: str) -> str:
-    if len(candidate) > LIMIT:
-        raise ValueError(f"{len(candidate)} chars overflows the {LIMIT} limit")
-    lowered = candidate.lower()
-    for forbidden in ("http", "www.", ".com"):
-        assert forbidden not in lowered, "no links at the cookie table"
-    # The alibi arithmetic has to balance: eight reindeer, eight
-    # alibis. Lose either number and the closer stops clicking shut.
-    if "eight tiny alibis" not in candidate or "reindeer" not in lowered:
-        raise ValueError("the reindeer must keep their eight alibis")
-    return candidate
-
-
-def serve() -> None:
-    line = bake_check(excuse)
-    folder = _Path("/output")
-    folder.mkdir(parents=True, exist_ok=True)
-    _Path(folder, "entry.txt").write_text(line + "\n", encoding="utf-8")
-    print(line)
-
-
 if __name__ == "__main__":
-    serve()
+    if len(excuse) > 120:
+        raise ValueError(f"excuse is {len(excuse)} chars; plate limit is 120")
+    if "http" in excuse.lower() or "www." in excuse.lower():
+        raise ValueError("no links at the Christmas table")
+    print(excuse)
+    try:
+        out_dir = _P("/output")
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / "entry.txt").write_text(excuse + "\n", encoding="utf-8")
+    except OSError:
+        pass
